@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+:root {
+  --tt-bg: #070b17;
+  --font-display: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino,
+    Georgia, "Times New Roman", serif;
+}
+
+@theme inline {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+}
+
+html,
+body {
+  background-color: var(--tt-bg);
+  color: #e6ebf8;
+  overscroll-behavior: none;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-image:
+    radial-gradient(120% 70% at 50% -10%, #1d2c52 0%, rgba(29, 44, 82, 0) 60%),
+    radial-gradient(80% 60% at 85% 110%, rgba(66, 48, 110, 0.35), transparent 70%),
+    linear-gradient(180deg, #0c1328 0%, #070b17 100%);
+  background-attachment: fixed;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes tt-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(3px); }
+}
+@keyframes tt-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes tt-pop-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.tt-shake { animation: tt-shake 0.38s ease-in-out; }
+.tt-fade-in { animation: tt-fade-in 0.35s ease-out both; }
+.tt-pop-in { animation: tt-pop-in 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tt-shake, .tt-fade-in, .tt-pop-in { animation-duration: 0.01ms; }
+}
